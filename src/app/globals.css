@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/*
+ * APEX Fitness design tokens — single source of truth.
+ * Documented in DESIGN_SYSTEM.md. Change values here, not in components.
+ *
+ * Every token generates Tailwind utilities, e.g.
+ *   --color-accent  -> bg-accent, text-accent, border-accent/40
+ *   --font-heading  -> font-heading
+ */
+
+@theme {
+  /* Brand palette */
+  --color-graphite: #171816;
+  --color-charcoal: #242521;
+  --color-apex-red: #c81e29; /* provisional: sampled from the JPEG logo */
+  --color-apex-red-light: #ef4452; /* red for small text on dark (AA) */
+  --color-chalk: #f5f5f4;
+  --color-concrete: #77766f;
+
+  /* Semantic aliases: use these in components */
+  --color-background: var(--color-graphite);
+  --color-surface: var(--color-charcoal);
+  --color-foreground: var(--color-chalk);
+  --color-accent: var(--color-apex-red);
+  --color-accent-text: var(--color-apex-red-light);
+  --color-muted: var(--color-concrete);
+
+  /* Motion */
+  --ease-premium: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Font variables come from next/font in src/app/layout.tsx */
+@theme inline {
+  --font-heading: var(--font-archivo), "Arial Black", sans-serif;
+  --font-body: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-body);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  /* The page itself never scrolls sideways. "clip" (not "hidden") keeps the sticky header working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  /* Wide, heavy headings echo the extended "APEX" letters in the logo */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-stretch: 125%;
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-apex-red);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-apex-red-light);
+    outline-offset: 3px;
+  }
+}

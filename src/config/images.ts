@@ -1,0 +1,127 @@
+/**
+ * Inventory of real APEX Fitness images in /public/images.
+ *
+ * Rules (PROJECT_SPECIFICATION.md §7):
+ * - Only real APEX photos are listed here. No stock photos.
+ * - Width and height are the real file dimensions, for next/image.
+ * - Alt texts describe what is visible. They do not name people, because
+ *   identities and consent are not confirmed yet.
+ * - Before/after photos are NOT here: they wait in /assets/pending-consent
+ *   (outside /public) until written consent is confirmed.
+ */
+
+export type ImageOrientation = "landscape" | "portrait";
+
+export type ApexImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  orientation: ImageOrientation;
+};
+
+export const brandImages = {
+  // Extracted from a small WhatsApp JPEG (602×479). TODO: replace with a vector (SVG) logo.
+  logo: {
+    src: "/images/brand/apex-logo.png",
+    width: 287,
+    height: 86,
+    alt: "APEX Fitness",
+    orientation: "landscape",
+  },
+  logoOnPlate: {
+    src: "/images/brand/apex-logo-teg.jpg",
+    width: 1170,
+    height: 1288,
+    alt: "APEX Fitness logo preko tega u tamnoj teretani",
+    orientation: "portrait",
+  },
+} satisfies Record<string, ApexImage>;
+
+// TODO: confirm who the person in the training photos is and that they agree to appear on the site.
+export const gymImages = {
+  space: {
+    src: "/images/gym/prostor-sala.jpg",
+    width: 1536,
+    height: 2048,
+    alt: "Sala APEX Fitness sa krugovima, švedskim lestvama i opremom",
+    orientation: "portrait",
+  },
+  kettlebellInGym: {
+    src: "/images/gym/trening-kettlebell-sala.jpg",
+    width: 1600,
+    height: 1066,
+    alt: "Vežbač podiže kettlebell u sali",
+    orientation: "landscape",
+  },
+  rings: {
+    src: "/images/gym/trening-krugovi.jpg",
+    width: 1600,
+    height: 1066,
+    alt: "Vežbač na gimnastičkim krugovima pored prozora",
+    orientation: "landscape",
+  },
+  kettlebellDetail: {
+    src: "/images/gym/detalj-kettlebell.jpg",
+    width: 1600,
+    height: 1066,
+    alt: "Detalj: ruka hvata kettlebell pored šipke",
+    orientation: "landscape",
+  },
+  kettlebellLunge: {
+    src: "/images/gym/detalj-kettlebell-iskorak.jpg",
+    width: 1600,
+    height: 1066,
+    alt: "Detalj: iskorak sa kettlebellom",
+    orientation: "landscape",
+  },
+  medicineBallBend: {
+    src: "/images/gym/trening-medicinka-pregib.jpg",
+    width: 1066,
+    height: 1600,
+    alt: "Vežbač u pretklonu sa medicinkom ispred betonskog zida",
+    orientation: "portrait",
+  },
+  plate1: {
+    src: "/images/gym/trening-teg-1.jpg",
+    width: 1599,
+    height: 1066,
+    alt: "Vežbač na podu sa tegom, oko njega konopci i medicinke",
+    orientation: "landscape",
+  },
+  plate2: {
+    src: "/images/gym/trening-teg-2.jpg",
+    width: 1600,
+    height: 1066,
+    alt: "Vežbač sa tegom u tamnoj sali",
+    orientation: "landscape",
+  },
+  plate3: {
+    src: "/images/gym/trening-teg-3.jpg",
+    width: 1600,
+    height: 1066,
+    alt: "Vežbač drži teg ispred betonskog zida",
+    orientation: "landscape",
+  },
+  back: {
+    src: "/images/gym/vezbac-ledja.jpg",
+    width: 1600,
+    height: 1066,
+    alt: "Leđa vežbača sa rukama spojenim iza leđa",
+    orientation: "landscape",
+  },
+  backStanding: {
+    src: "/images/gym/vezbac-ledja-uspravno.jpg",
+    width: 1066,
+    height: 1600,
+    alt: "Vežbač stoji leđima okrenut, ispred betonskog zida",
+    orientation: "portrait",
+  },
+  medicineBall: {
+    src: "/images/gym/vezbac-medicinka.jpg",
+    width: 1066,
+    height: 1600,
+    alt: "Vežbač drži medicinku ispred betonskog zida",
+    orientation: "portrait",
+  },
+} satisfies Record<string, ApexImage>;
