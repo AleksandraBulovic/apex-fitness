@@ -31,4 +31,4 @@ export function Panel({ title, description, children }: { title: string; descrip
   );
 }
 
-export const newId = () => crypto.randomUUID();
+export { newId } from "@/lib/id";

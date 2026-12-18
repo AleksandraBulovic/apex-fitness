@@ -9,6 +9,7 @@
  * In the real version this runs inside a locked database transaction.
  */
 import { useMemo, useSyncExternalStore } from "react";
+import { newId } from "@/lib/id";
 import { getSlotsForDate, holdsPlace } from "./availability";
 import { createDemoBookings, demoConfig } from "./demo-data";
 import { canTransition } from "./status";
@@ -90,7 +91,7 @@ export function createBooking(request: BookingRequest): CreateResult {
   const at = toLocalDateTime(now);
   const status: BookingStatus = type.requiresApproval ? "PENDING" : "CONFIRMED";
   const booking: Booking = {
-    id: crypto.randomUUID(),
+    id: newId(),
     sessionTypeId: type.id,
     startsAt: slot.startsAt,
     endsAt: slot.endsAt,
