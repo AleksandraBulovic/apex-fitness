@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { resetDemo, useDemoState, useNow } from "@/lib/booking/demo-store";
 import { BookingsTab } from "./bookings-tab";
+import { ChallengeTab } from "./challenge-tab";
 import { BlocksTab, ExceptionsTab, GeneralTab, HoursTab, SchedulesTab, SessionTypesTab } from "./settings-tabs";
 import { dangerButton } from "./admin-ui";
 
@@ -14,6 +15,7 @@ const TABS = [
   { id: "exceptions", label: "Izuzeci" },
   { id: "blocks", label: "Blokade" },
   { id: "settings", label: "Podešavanja" },
+  { id: "challenge", label: "APEX 45" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
@@ -50,6 +52,7 @@ export function AdminPanel() {
       {tab === "exceptions" && <ExceptionsTab {...props} />}
       {tab === "blocks" && <BlocksTab {...props} />}
       {tab === "settings" && <GeneralTab {...props} />}
+      {tab === "challenge" && <ChallengeTab bookings={state.bookings} now={now} />}
 
       <div className="mt-12 border-t border-foreground/10 pt-6">
         <button

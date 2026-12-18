@@ -370,6 +370,26 @@ Each step ends with lint, build and a demo before the next one starts:
 4. Admin booking list, calendar and status actions.
 5. Notifications, if approved (B5).
 
+### 11.8 APEX 45 challenge (added 2026-12-18; a proposal the owner still has to confirm)
+
+- **Public page `/apex-45`:**
+  - Content: rules, milestones (5, 10, 20, 30, 45 sessions), a sample card and a booking CTA.
+  - Not in the main menu until the owner confirms the challenge.
+  - All copy is marked PRIMER.
+- **Progress:**
+  - Progress counts bookings with status COMPLETED ("Održano") for the participant's phone, dated inside the 45-day window.
+  - Only the owner can set COMPLETED, so customers cannot add sessions themselves.
+  - Logic: `src/lib/challenge/challenge.ts`.
+- **Participants:**
+  - The owner enrolls participants in admin, in the "APEX 45" tab.
+  - Demo: localStorage, which starts empty.
+  - Database: table `challenge_participants` (id, customer_key, customer_name, start_date, created_at). Only the owner can insert or delete rows (RLS).
+- **Achievement card:**
+  - Drawn in the browser on a canvas, as a 1080×1920 PNG. It can be downloaded or shared with the native share sheet.
+  - No personal data goes into URLs or file names. The card shows the first name only.
+- **No leaderboard** and no public list of participants.
+- **Not built yet:** a customer's own "Moj napredak" (my progress) page. It needs the real backend and customer login, e.g. an email magic link. Until then the trainer shares the card.
+
 ---
 
 ## 12. Decisions needed from the owner
