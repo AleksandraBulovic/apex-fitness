@@ -117,8 +117,12 @@ function buildSlot(
     (o) => o.sessionTypeId === type.id && o.startsAt === startsAt,
   );
   const capacity = override ? override.capacity : type.defaultCapacity;
+  // Overlap, not only the exact start: a booking the owner entered at an off-schedule time still takes the place.
   const taken = bookings.filter(
-    (b) => b.sessionTypeId === type.id && b.startsAt === startsAt && holdsPlace(b, now),
+    (b) =>
+      b.sessionTypeId === type.id &&
+      holdsPlace(b, now) &&
+      overlaps(start, end, fromLocalDateTime(b.startsAt), fromLocalDateTime(b.endsAt)),
   ).length;
   const base = {
     sessionTypeId: type.id,

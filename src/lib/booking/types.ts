@@ -114,6 +114,8 @@ export type Booking = {
   createdAt: string;
   history: StatusChange[];
   isExample: boolean;
+  /** Where it came from: the public site, or entered by the owner (booked in person, by phone, Instagram…). Missing = website. */
+  source?: "website" | "admin";
 };
 
 export type SlotState = "available" | "full" | "unavailable";

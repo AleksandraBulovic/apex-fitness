@@ -52,3 +52,28 @@ export const bookingRequestSchema = z.object({
 
 export type BookingRequestInput = z.input<typeof bookingRequestSchema>;
 export type BookingRequest = z.output<typeof bookingRequestSchema>;
+
+/** Owner's manual entry (booked in person, by phone, Instagram…). Lighter than the public form: no consent step, phone and e-mail optional. */
+export const manualBookingSchema = z.object({
+  sessionTypeId: z.string().min(1, "Izaberi vrstu treninga."),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Izaberi datum."),
+  time: z.string().regex(/^\d{2}:\d{2}$/, "Izaberi vreme."),
+  customerName: z.string().trim().min(2, "Unesi ime klijenta.").max(100, "Ime je predugačko."),
+  customerPhone: z
+    .string()
+    .trim()
+    .transform((v, ctx) => {
+      if (!v) return "";
+      const phone = normalizePhone(v);
+      if (!phone) {
+        ctx.addIssue({ code: "custom", message: "Neispravan broj, npr. 060 123 4567." });
+        return z.NEVER;
+      }
+      return phone;
+    }),
+  customerEmail: z.union([z.literal(""), z.string().trim().toLowerCase().pipe(z.email("Neispravna e-mail adresa."))]),
+  customerNote: z.string().trim().max(500, "Najviše 500 karaktera.").default(""),
+  status: z.enum(["CONFIRMED", "COMPLETED"]),
+});
+export type ManualBookingInput = z.input<typeof manualBookingSchema>;
+export type ManualBooking = z.output<typeof manualBookingSchema>;

@@ -10,12 +10,12 @@
  */
 import { useMemo, useSyncExternalStore } from "react";
 import { newId } from "@/lib/id";
-import { getSlotsForDate, holdsPlace } from "./availability";
+import { getClosedReason, getOpeningWindows, getSlotsForDate, holdsPlace } from "./availability";
 import { createDemoBookings, demoConfig } from "./demo-data";
 import { canTransition } from "./status";
-import { addMinutes, toLocalDateTime } from "./time";
+import { addMinutes, fromLocalDateTime, timeToMinutes, toLocalDateTime } from "./time";
 import type { Booking, BookingConfig, BookingStatus } from "./types";
-import type { BookingRequest } from "./validation";
+import type { BookingRequest, ManualBooking } from "./validation";
 
 const STORAGE_KEY = "apex-booking-demo-v1";
 const CHANGE_EVENT = "apex-booking-demo-change";
@@ -108,6 +108,70 @@ export function createBooking(request: BookingRequest): CreateResult {
     createdAt: at,
     history: [{ from: null, to: status, at, by: "customer" }],
     isExample: false,
+    source: "website",
+  };
+  writeState({ ...state, bookings: [...state.bookings, booking] });
+  return { ok: true, booking };
+}
+
+export type ManualResult = { ok: true; booking: Booking } | { ok: false; warnings: string[] } | { ok: false; error: string };
+
+/**
+ * Owner adds a booking made outside the website. It takes its place exactly like a website booking,
+ * so the slot disappears from the public calendar. Conflicts (full, blocked, closed, outside hours,
+ * trainer busy) are returned as warnings; the owner can save anyway with force = true.
+ */
+export function addManualBooking(input: ManualBooking, force = false): ManualResult {
+  const now = new Date();
+  const state = readState(); // latest data
+  const type = state.config.sessionTypes.find((t) => t.id === input.sessionTypeId);
+  if (!type) return { ok: false, error: "Vrsta treninga ne postoji." };
+
+  const startsAt = `${input.date}T${input.time}`;
+  const start = fromLocalDateTime(startsAt);
+  const end = addMinutes(start, type.durationMinutes);
+  const endsAt = toLocalDateTime(end);
+  if (input.status === "COMPLETED" && start > now) return { ok: false, error: "Trening u budućnosti ne može biti označen kao održan." };
+
+  const overlaps = (b: { startsAt: string; endsAt: string }) => fromLocalDateTime(b.startsAt) < end && start < fromLocalDateTime(b.endsAt);
+  const warnings: string[] = [];
+  const closed = getClosedReason(state.config, input.date);
+  if (closed) warnings.push(`Taj dan je zatvoreno (${closed}).`);
+  else {
+    const s = timeToMinutes(input.time);
+    const e = s + type.durationMinutes;
+    if (!getOpeningWindows(state.config, input.date).some((w) => s >= w.start && e <= w.end)) warnings.push("Termin je van radnog vremena.");
+  }
+  const override = state.config.capacityOverrides.find((o) => o.sessionTypeId === type.id && o.startsAt === startsAt);
+  const capacity = override ? override.capacity : type.defaultCapacity;
+  const taken = state.bookings.filter((b) => b.sessionTypeId === type.id && holdsPlace(b, now) && overlaps(b)).length;
+  if (taken >= capacity) warnings.push(`Termin je već pun (${taken}/${capacity}).`);
+  if (type.resource) {
+    const sharing = new Set(state.config.sessionTypes.filter((t) => t.id !== type.id && t.resource === type.resource).map((t) => t.id));
+    if (state.bookings.some((b) => sharing.has(b.sessionTypeId) && holdsPlace(b, now) && overlaps(b))) warnings.push("Trener je u to vreme zauzet drugim terminom.");
+  }
+  if (state.config.blocks.some((b) => b.date === input.date && (b.sessionTypeId === null || b.sessionTypeId === type.id) && overlaps({ startsAt: `${b.date}T${b.startTime}`, endsAt: `${b.date}T${b.endTime}` }))) {
+    warnings.push("Ovo vreme je blokirano.");
+  }
+  if (warnings.length && !force) return { ok: false, warnings };
+
+  const at = toLocalDateTime(now);
+  const booking: Booking = {
+    id: newId(),
+    sessionTypeId: type.id,
+    startsAt,
+    endsAt,
+    status: input.status,
+    customerName: input.customerName,
+    customerPhone: input.customerPhone,
+    customerEmail: input.customerEmail,
+    customerNote: input.customerNote,
+    consentAt: "", // entered by the owner, not a website consent
+    pendingExpiresAt: null,
+    createdAt: at,
+    history: [{ from: null, to: input.status, at, by: "admin" }],
+    isExample: false,
+    source: "admin",
   };
   writeState({ ...state, bookings: [...state.bookings, booking] });
   return { ok: true, booking };

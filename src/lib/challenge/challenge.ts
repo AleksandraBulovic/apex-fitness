@@ -98,6 +98,7 @@ export function knownCustomers(bookings: Booking[]) {
   const map = new Map<string, { key: string; name: string; phone: string; completed: number }>();
   for (const b of [...bookings].sort((a, b) => a.createdAt.localeCompare(b.createdAt))) {
     const key = customerKey(b.customerPhone);
+    if (!key) continue; // entered by the owner without a phone: can't be matched to a person
     const prev = map.get(key);
     map.set(key, {
       key,

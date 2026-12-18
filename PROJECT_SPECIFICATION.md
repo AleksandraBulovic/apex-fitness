@@ -370,6 +370,15 @@ Each step ends with lint, build and a demo before the next one starts:
 4. Admin booking list, calendar and status actions.
 5. Notifications, if approved (B5).
 
+### 11.7a Manual bookings by the owner (added 2026-12-18)
+
+- **What:** in admin (Rezervacije → "Dodaj rezervaciju ručno"), the owner adds sessions agreed in person, by phone or on Instagram.
+- **Column:** `bookings.source` is `website` or `admin`.
+- **Effect on availability:** a manual booking takes its place exactly like a website booking, so the slot disappears from the public calendar. Capacity counts overlapping bookings of the same type, so an off-schedule time also blocks the slot it overlaps.
+- **Conflicts:** the owner sees a warning for each one (full, closed day, outside opening hours, trainer busy, blocked time) and can still save on purpose. In the database this is an owner-only insert inside the same locked transaction as public bookings.
+- **Contact details:** phone and e-mail are optional. With a phone number, the session is linked to the person, e.g. for APEX 45.
+- **Past sessions** can be entered directly as COMPLETED.
+
 ### 11.8 APEX 45 challenge (added 2026-12-18; a proposal the owner still has to confirm)
 
 - **Public page `/apex-45`:**

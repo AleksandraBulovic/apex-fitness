@@ -8,6 +8,7 @@ import { formatDateLong, fromLocalDateTime } from "@/lib/booking/time";
 import { BOOKING_STATUSES, type Booking, type BookingConfig, type BookingStatus } from "@/lib/booking/types";
 import { ExampleBadge } from "@/components/ui/example-badge";
 import { dangerButton, fieldClass, Labeled, Panel, primaryButton, smallButton } from "./admin-ui";
+import { ManualBookingForm } from "./manual-booking-form";
 
 const STATUS_STYLE: Record<BookingStatus, string> = {
   PENDING: "border-amber-400 text-amber-300",
@@ -21,6 +22,7 @@ export function BookingsTab({ config, bookings, now }: { config: BookingConfig; 
   const [status, setStatus] = useState<BookingStatus | "ALL">("ALL");
   const [upcomingOnly, setUpcomingOnly] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
 
   const typeName = (id: string) => config.sessionTypes.find((t) => t.id === id)?.name ?? "Nepoznato";
   const isPast = (b: Booking) => fromLocalDateTime(b.endsAt) <= now;
@@ -52,6 +54,20 @@ export function BookingsTab({ config, bookings, now }: { config: BookingConfig; 
 
   return (
     <Panel title="Rezervacije" description={`Zahteva na čekanju: ${pendingCount}. Zahtev na čekanju čuva mesto ${config.settings.pendingExpiryHours} h, posle toga ističe.`}>
+      <div className="mb-6">
+        <button type="button" className={adding ? smallButton : primaryButton} onClick={() => setAdding((a) => !a)} aria-expanded={adding}>
+          {adding ? "Zatvori unos" : "+ Dodaj rezervaciju ručno"}
+        </button>
+      </div>
+      {adding && (
+        <ManualBookingForm
+          config={config}
+          bookings={bookings}
+          now={now}
+          onDone={(msg) => { setAdding(false); setMessage(msg); }}
+        />
+      )}
+
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <Labeled label="Status">
           <select className={fieldClass} value={status} onChange={(e) => setStatus(e.target.value as BookingStatus | "ALL")}>
@@ -95,14 +111,17 @@ export function BookingsTab({ config, bookings, now }: { config: BookingConfig; 
                           {STATUS_LABELS[b.status]}{expired && " · isteklo"}
                         </span>
                         {b.isExample && <ExampleBadge />}
+                        {b.source === "admin" && (
+                          <span className="border border-foreground/30 px-2 py-0.5 text-[11px] font-semibold text-foreground/70 uppercase">Uneto ručno</span>
+                        )}
                       </p>
                       <p className="mt-2 text-base">{b.customerName}</p>
                       <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-foreground/80">
-                        <a className="underline hover:text-accent-text" href={`tel:${b.customerPhone}`}>{b.customerPhone}</a>
-                        <a className="underline hover:text-accent-text" href={`mailto:${b.customerEmail}`}>{b.customerEmail}</a>
+                        {b.customerPhone && <a className="underline hover:text-accent-text" href={`tel:${b.customerPhone}`}>{b.customerPhone}</a>}
+                        {b.customerEmail && <a className="underline hover:text-accent-text" href={`mailto:${b.customerEmail}`}>{b.customerEmail}</a>}
                       </p>
                       {b.customerNote && <p className="mt-2 text-foreground/70">„{b.customerNote}”</p>}
-                      <p className="mt-2 text-xs text-foreground/50">Poslato {b.createdAt.replace("T", " u ")}</p>
+                      <p className="mt-2 text-xs text-foreground/50">{b.source === "admin" ? "Uneto" : "Poslato"} {b.createdAt.replace("T", " u ")}</p>
                     </div>
                     <div className="flex flex-wrap gap-2 md:justify-end">
                       {TRANSITIONS[b.status].map((to) => (
