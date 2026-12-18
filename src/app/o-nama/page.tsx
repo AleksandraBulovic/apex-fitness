@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { gymImages } from "@/config/images";
+import { gymImages, stockImages } from "@/config/images";
 import { PageHero } from "@/components/sections/page-hero";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
@@ -22,7 +22,7 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="O nama" title={<>Više od<br /><span className="text-accent">teretane</span></>} image={gymImages.space} />
+      <PageHero eyebrow="O nama" title={<>Više od<br /><span className="text-accent">teretane</span></>} image={stockImages.chalkHands} mono />
 
       <Container className="grid gap-12 py-20 md:grid-cols-2 md:gap-20 md:py-28">
         <div>

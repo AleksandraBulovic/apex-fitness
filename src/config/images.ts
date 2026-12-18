@@ -38,6 +38,24 @@ export const brandImages = {
   },
 } satisfies Record<string, ApexImage>;
 
+/**
+ * Licensed stock photos: decorative only, NOT APEX.
+ * Owner decision (2026-12-18): neutral stock images are allowed as backgrounds when they
+ * show no recognisable gym interior, branding or person, so they can't be mistaken for
+ * the APEX space. Never use stock photos of other gyms.
+ */
+export const stockImages = {
+  // Unsplash License (free for commercial use, no attribution required).
+  // Photo: Austin Ban, https://unsplash.com/photos/_cQDpF6n3t0
+  chalkHands: {
+    src: "/images/stock/ruke-prasina.jpg",
+    width: 2400,
+    height: 1600,
+    alt: "",
+    orientation: "landscape",
+  },
+} satisfies Record<string, ApexImage>;
+
 // TODO: confirm who the person in the training photos is and that they agree to appear on the site.
 export const gymImages = {
   space: {

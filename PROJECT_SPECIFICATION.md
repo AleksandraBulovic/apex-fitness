@@ -130,6 +130,7 @@ The architecture leaves room for the rest: data access goes in `src/lib`, API ro
 ## 7. Content and photo rules
 
 - **Only real APEX photos and videos** are published as APEX. No stock photos of other gyms, no AI-generated images presented as the gym.
+- **Exception (owner decision, 2026-12-18):** a licensed stock photo may be used as a **decorative background** if it shows no recognisable gym interior, branding or identifiable person, so it cannot be mistaken for the APEX space. These photos live in `public/images/stock/` and `stockImages` in `src/config/images.ts`, with source and license noted. First use: the "O nama" banner (hands and chalk-like dust, Unsplash, Austin Ban).
 - Until real photos arrive, development uses **neutral placeholders** (plain dark blocks labelled "TODO: fotografija"). These are never deployed to production.
 - People in photos, especially before/after results, need the owner to confirm they agreed to appear on the website.
 - The logo needs a **high-resolution or vector file** (SVG, PDF or AI). The only logo file is a small WhatsApp JPEG (602×479 px). The transparent PNG made from it is just 287×86 px.
