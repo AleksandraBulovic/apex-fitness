@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ExampleBadge } from "@/components/ui/example-badge";
+import { HomeHero } from "@/components/sections/home-hero";
 
 // From the Instagram highlights (confirmed titles).
 const HIGHLIGHTS = ["Functional", "Yoga", "APEX Physio", "People", "Pet Friendly"];
@@ -19,24 +20,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden">
-        <Image src={gymImages.plate1.src} alt={gymImages.plate1.alt} fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-linear-to-t from-graphite via-graphite/60 to-graphite/30" />
-        <Container className="relative pt-32 pb-16 md:pb-24">
-          <Eyebrow>Novi Beograd · Functional · Yoga · Physio</Eyebrow>
-          <h1 className="max-w-4xl text-5xl leading-[0.95] sm:text-6xl md:text-8xl">
-            45 minuta.<br />
-            <span className="text-accent">Bez ludih</span> dijeta.
-          </h1>
-          <p className="mt-8 max-w-xl text-lg text-foreground/85">
-            Pomažemo ti da skineš stomak i dobiješ mišiće za samo 45 minuta treninga, bez ludih dijeta.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href="/zakazivanje">Zakaži termin</ButtonLink>
-            <ButtonLink href="/treninzi" variant="outline">Pogledaj treninge</ButtonLink>
-          </div>
-        </Container>
-      </section>
+      <HomeHero />
 
       {/* Highlights strip */}
       <div className="overflow-hidden border-y border-foreground/10 py-5">

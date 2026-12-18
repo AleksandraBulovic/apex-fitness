@@ -28,6 +28,42 @@
 
   /* Motion */
   --ease-premium: cubic-bezier(0.19, 1, 0.22, 1);
+
+  /* Hero entrance. Use with motion-safe: so reduced-motion users get a static page. */
+  --animate-hero-rise: hero-rise 1.2s var(--ease-premium) both;
+  --animate-hero-fade: hero-fade 1.1s var(--ease-premium) both;
+  --animate-hero-settle: hero-settle 2.8s var(--ease-premium) both;
+
+  /* A headline line slides up from behind its own mask (parent has overflow-hidden) */
+  @keyframes hero-rise {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* The photo eases in from a slight zoom */
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
 }
 
 /* Font variables come from next/font in src/app/layout.tsx */
