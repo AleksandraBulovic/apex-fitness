@@ -20,7 +20,7 @@ export function HomeHero() {
       className="relative isolate flex min-h-[max(36rem,calc(100svh-4.5rem))] flex-col overflow-hidden"
     >
       {/* Photo */}
-      <div className="absolute inset-0 -z-10 motion-safe:animate-hero-settle">
+      <div className="film-grain absolute inset-0 -z-10 motion-safe:animate-hero-settle">
         <Image
           src={HERO_IMAGE.src}
           alt={HERO_IMAGE.alt}
@@ -28,7 +28,7 @@ export function HomeHero() {
           loading="eager"
           fetchPriority="high"
           sizes="100vw"
-          className="object-cover object-[62%_center] md:object-center"
+          className="photo-grade object-cover object-[62%_center] md:object-center"
         />
       </div>
 

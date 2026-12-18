@@ -38,9 +38,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${archivo.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <a
+          href="#sadrzaj"
+          className="sr-only z-[100] bg-foreground px-5 py-3 text-xs font-bold tracking-[0.2em] text-graphite uppercase focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Preskoči na sadržaj
+        </a>
         {siteConfig.showDevNotice && <DevNotice />}
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main id="sadrzaj" tabIndex={-1} className="flex-1 outline-none">{children}</main>
         <SiteFooter />
       </body>
     </html>

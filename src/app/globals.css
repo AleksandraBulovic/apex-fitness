@@ -97,6 +97,45 @@
   }
 }
 
+/*
+ * Cinematic photo treatment (src/components/ui/apex-photo.tsx).
+ * The APEX shoots come in two looks (hard studio light on concrete, soft teal window light).
+ * One gentle grade pulls them together; hover lifts it back toward the original.
+ */
+.photo-grade {
+  filter: saturate(0.82) contrast(1.06) brightness(0.96);
+  transition:
+    filter 0.9s var(--ease-premium),
+    scale 1.6s var(--ease-premium),
+    transform 1.6s var(--ease-premium);
+}
+
+.group:hover .photo-grade,
+.group:focus-visible .photo-grade {
+  filter: saturate(0.95) contrast(1.05) brightness(1);
+}
+
+/* Fine film grain, for large photo sections only. One tiny inline SVG, no extra request. */
+.film-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Soft edge darkening that frames a full-bleed photo */
+.vignette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgb(23 24 22 / 0.55) 100%);
+}
+
 /* Font variables come from next/font in src/app/layout.tsx */
 @theme inline {
   --font-heading: var(--font-archivo), "Arial Black", sans-serif;
@@ -107,6 +146,12 @@
 @layer base {
   html {
     color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   /* The page itself never scrolls sideways. "clip" (not "hidden") keeps the sticky header working. */

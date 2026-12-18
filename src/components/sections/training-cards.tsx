@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { gymImages, type ApexImage } from "@/config/images";
 import type { SessionType } from "@/lib/booking/types";
+import { ApexPhoto } from "@/components/ui/apex-photo";
 import { ExampleBadge } from "@/components/ui/example-badge";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -46,13 +46,7 @@ export function TrainingCards({ types }: { types: SessionType[] }) {
             <Link href="/zakazivanje" className="group block">
               {/* Photo */}
               <div className={`reveal-mask relative overflow-hidden bg-surface ${slot.image}`}>
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes={slot.sizes}
-                  className="object-cover transition-transform duration-[1600ms] ease-premium group-hover:scale-[1.06]"
-                />
+                <ApexPhoto image={photo} sizes={slot.sizes} zoom />
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-linear-to-b from-graphite/55 via-transparent to-graphite/20 transition-opacity duration-700 ease-premium group-hover:opacity-60"

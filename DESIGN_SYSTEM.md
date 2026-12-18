@@ -150,3 +150,18 @@ Tokens that do not change:
 - [x] Gym photos: 12 usable photos received again (2026-12-17)
 - [ ] More photos if available: the whole space, reception, yoga, physio, group training, team portraits
 - [ ] 3–5 Instagram screenshots the owner considers most "on brand" (grid, stories, highlights covers)
+
+
+## 7. Editorial patterns (applied 2026-12-18)
+
+Rules that keep every page in the same language. Tokens are unchanged.
+
+| Pattern | Rule | Where |
+|---|---|---|
+| Headings | Two lines: the first heavy (800), the second `font-light`. Red is no longer a text color in headings | All `h1`/`h2` |
+| Eyebrow | Small muted uppercase text with an 8-unit APEX-red hairline in front | `Eyebrow` component |
+| Red | Accent only: hairlines, the main "Zakaži termin" button, selected booking states, the PRIMER badge | Everywhere |
+| Buttons | `primary` (red) for the main booking action; `light` (chalk block) over photos and in sections; `text` (hairline that draws on hover) as the secondary action; `arrow` for moving forward | `ButtonLink` |
+| Photos | Two proportions: 4:5 portrait and 3:2 landscape. Slow zoom on hover (1.6 s) | Cards, gallery, strip |
+| Motion | Hero: line-by-line entrance. Sections: `Reveal` on scroll. Everything is off under `prefers-reduced-motion`, and content is never hidden without JS | `globals.css`, `Reveal` |
+| Numbering | `01`, `02` in small muted tracking, never large red numerals | Cards, values, team, menu |

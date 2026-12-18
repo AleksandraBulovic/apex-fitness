@@ -18,6 +18,8 @@ export type ApexImage = {
   height: number;
   alt: string;
   orientation: ImageOrientation;
+  /** CSS object-position: where the subject is, so every crop keeps it in frame. Default "50% 50%". */
+  focus?: string;
 };
 
 export const brandImages = {
@@ -64,6 +66,7 @@ export const gymImages = {
     height: 2048,
     alt: "Sala APEX Fitness sa krugovima, švedskim lestvama i opremom",
     orientation: "portrait",
+    focus: "40% 45%",
   },
   kettlebellInGym: {
     src: "/images/gym/trening-kettlebell-sala.jpg",
@@ -71,6 +74,7 @@ export const gymImages = {
     height: 1066,
     alt: "Vežbač podiže kettlebell u sali",
     orientation: "landscape",
+    focus: "55% 45%",
   },
   rings: {
     src: "/images/gym/trening-krugovi.jpg",
@@ -78,6 +82,7 @@ export const gymImages = {
     height: 1066,
     alt: "Vežbač na gimnastičkim krugovima pored prozora",
     orientation: "landscape",
+    focus: "50% 35%",
   },
   kettlebellDetail: {
     src: "/images/gym/detalj-kettlebell.jpg",
@@ -85,6 +90,7 @@ export const gymImages = {
     height: 1066,
     alt: "Detalj: ruka hvata kettlebell pored šipke",
     orientation: "landscape",
+    focus: "55% 60%",
   },
   kettlebellLunge: {
     src: "/images/gym/detalj-kettlebell-iskorak.jpg",
@@ -92,6 +98,7 @@ export const gymImages = {
     height: 1066,
     alt: "Detalj: iskorak sa kettlebellom",
     orientation: "landscape",
+    focus: "55% 55%",
   },
   medicineBallBend: {
     src: "/images/gym/trening-medicinka-pregib.jpg",
@@ -99,6 +106,7 @@ export const gymImages = {
     height: 1600,
     alt: "Vežbač u pretklonu sa medicinkom ispred betonskog zida",
     orientation: "portrait",
+    focus: "50% 60%",
   },
   plate1: {
     src: "/images/gym/trening-teg-1.jpg",
@@ -106,6 +114,7 @@ export const gymImages = {
     height: 1066,
     alt: "Vežbač na podu sa tegom, oko njega konopci i medicinke",
     orientation: "landscape",
+    focus: "62% 45%",
   },
   plate2: {
     src: "/images/gym/trening-teg-2.jpg",
@@ -113,6 +122,7 @@ export const gymImages = {
     height: 1066,
     alt: "Vežbač sa tegom u tamnoj sali",
     orientation: "landscape",
+    focus: "55% 40%",
   },
   plate3: {
     src: "/images/gym/trening-teg-3.jpg",
@@ -120,6 +130,7 @@ export const gymImages = {
     height: 1066,
     alt: "Vežbač drži teg ispred betonskog zida",
     orientation: "landscape",
+    focus: "50% 40%",
   },
   back: {
     src: "/images/gym/vezbac-ledja.jpg",
@@ -127,6 +138,7 @@ export const gymImages = {
     height: 1066,
     alt: "Leđa vežbača sa rukama spojenim iza leđa",
     orientation: "landscape",
+    focus: "55% 45%",
   },
   backStanding: {
     src: "/images/gym/vezbac-ledja-uspravno.jpg",
@@ -134,6 +146,7 @@ export const gymImages = {
     height: 1600,
     alt: "Vežbač stoji leđima okrenut, ispred betonskog zida",
     orientation: "portrait",
+    focus: "50% 40%",
   },
   medicineBall: {
     src: "/images/gym/vezbac-medicinka.jpg",
@@ -141,5 +154,6 @@ export const gymImages = {
     height: 1600,
     alt: "Vežbač drži medicinku ispred betonskog zida",
     orientation: "portrait",
+    focus: "50% 40%",
   },
 } satisfies Record<string, ApexImage>;
