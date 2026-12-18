@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { gymImages } from "@/config/images";
 import { siteConfig } from "@/config/site";
 import { demoConfig } from "@/lib/booking/demo-data";
@@ -10,6 +9,7 @@ import { ExampleBadge } from "@/components/ui/example-badge";
 import { Reveal } from "@/components/ui/reveal";
 import { HomeHero } from "@/components/sections/home-hero";
 import { TrainingCards } from "@/components/sections/training-cards";
+import { PhotoCarousel } from "@/components/sections/photo-carousel";
 
 // From the Instagram highlights (confirmed titles).
 const HIGHLIGHTS = ["Functional", "Yoga", "APEX Physio", "People", "Pet Friendly"];
@@ -111,27 +111,8 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Photo strip (real APEX photos) */}
-      <section aria-label="Fotografije iz APEX-a" className="pb-24 md:pb-36">
-        <Container className="mb-8 flex items-end justify-between gap-6">
-          <Eyebrow className="mb-0!">Iz sale</Eyebrow>
-          <Link
-            href="/galerija"
-            className="group flex items-center gap-3 text-[0.6875rem] font-semibold tracking-[0.3em] text-foreground/80 uppercase transition-colors hover:text-foreground"
-          >
-            Cela galerija
-            <span aria-hidden="true" className="transition-transform duration-500 ease-premium group-hover:translate-x-1.5">→</span>
-          </Link>
-        </Container>
-        {/* Scrolls sideways on its own; the page never does. */}
-        <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:thin] md:gap-6 md:px-10 lg:px-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
-          {STRIP.map((img) => (
-            <div key={img.src} className="group relative aspect-[3/4] w-64 shrink-0 snap-start overflow-hidden md:w-80">
-              <ApexPhoto image={img} sizes="320px" zoom />
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Photo strip (real APEX photos): drifts on its own, arrows to move */}
+      <PhotoCarousel images={STRIP} />
 
       {/* Final CTA: typography only, after the photo strip */}
       <section className="border-t border-foreground/10 py-28 md:py-44">
