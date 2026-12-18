@@ -8,11 +8,13 @@ import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ExampleBadge } from "@/components/ui/example-badge";
 import { HomeHero } from "@/components/sections/home-hero";
+import { TrainingCards } from "@/components/sections/training-cards";
 
 // From the Instagram highlights (confirmed titles).
 const HIGHLIGHTS = ["Functional", "Yoga", "APEX Physio", "People", "Pet Friendly"];
 
-const STRIP = [gymImages.plate2, gymImages.rings, gymImages.medicineBall, gymImages.kettlebellInGym, gymImages.backStanding, gymImages.kettlebellDetail];
+// Photos not already used by the hero, approach and training cards.
+const STRIP = [gymImages.plate2, gymImages.rings, gymImages.plate3, gymImages.kettlebellLunge, gymImages.kettlebellDetail];
 
 export default function Home() {
   const types = demoConfig.sessionTypes.filter((t) => t.isActive);
@@ -54,28 +56,14 @@ export default function Home() {
       {/* Session types */}
       <section className="pb-24 md:pb-32">
         <Container>
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div className="mb-16 flex flex-wrap items-end justify-between gap-6 border-b border-foreground/10 pb-10 md:mb-24">
             <div>
               <Eyebrow>Treninzi</Eyebrow>
-              <h2 className="text-4xl md:text-6xl">Izaberi<br />svoj trening</h2>
+              <h2 className="text-4xl md:text-6xl">Izaberi<br /><span className="font-light">svoj trening</span></h2>
             </div>
-            <ButtonLink href="/treninzi" variant="outline">Svi treninzi</ButtonLink>
+            <ButtonLink href="/treninzi" variant="text" arrow>Svi treninzi</ButtonLink>
           </div>
-          <div className="grid gap-px bg-foreground/10 sm:grid-cols-2 lg:grid-cols-4">
-            {types.map((t, i) => (
-              <Link key={t.id} href="/zakazivanje" className="group flex min-h-64 flex-col justify-between bg-background p-8 transition-colors hover:bg-surface">
-                <span className="text-sm font-bold text-accent-text">0{i + 1}</span>
-                <div>
-                  <h3 className="text-2xl transition-colors group-hover:text-accent-text">{t.name}</h3>
-                  <p className="mt-3 text-sm text-foreground/70">{t.description}</p>
-                  <p className="mt-4 text-xs tracking-wider text-foreground/60 uppercase">
-                    {t.durationMinutes} min · {t.defaultCapacity === 1 ? "individualno" : `grupa do ${t.defaultCapacity}`}
-                  </p>
-                  {t.isExample && <ExampleBadge className="mt-4" />}
-                </div>
-              </Link>
-            ))}
-          </div>
+          <TrainingCards types={types} />
         </Container>
       </section>
 
